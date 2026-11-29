@@ -13,20 +13,22 @@ consumer="$work_dir/consumer"
 mkdir -p "$consumer/app"
 cd "$consumer"
 npm init -y >/dev/null
-# peerDependencies は使う側が入れるものなので、ここで入れる。版はこのリポジトリの devDependencies にそろえる
+# peerDependencies と base (@nagiyu/eslint-config) は使う側が入れるものなので、ここで入れる。版はこのリポジトリの devDependencies にそろえる
 peers=$(node -e '
   const p = require(process.argv[1]);
-  console.log(Object.keys(p.peerDependencies).map((n) => `${n}@${p.devDependencies[n]}`).join(" "));
+  const names = [...Object.keys(p.peerDependencies), "@nagiyu/eslint-config"];
+  console.log(names.map((n) => `${n}@${p.devDependencies[n]}`).join(" "));
 ' "$repo_dir/package.json")
 # shellcheck disable=SC2086
 npm install --silent --no-save --no-package-lock --ignore-scripts "$work_dir/$tarball" $peers react@^19 react-dom@^19
 
-# base (@nagiyu/eslint-config) の代わりに typescript-eslint の recommended を前に置き、使う側と同じ並びにする
+# README の使い方の例と同じ形で、base の後ろに並べる
 cat > eslint.config.mjs <<'CONFIG'
-import tseslint from 'typescript-eslint';
+import { defineConfig } from 'eslint/config';
+import base from '@nagiyu/eslint-config/base';
 import next from '@nagiyu/eslint-config-next';
 
-export default [...tseslint.configs.recommended, ...next];
+export default defineConfig([...base, ...next]);
 CONFIG
 
 # 型注釈を含む TSX を読めることと、react-hooks のルールが効くことを見る

@@ -1,8 +1,38 @@
-<!-- nagiyu-package-template から作った、npm パッケージのリポジトリの README の雛形。リポジトリ名と説明を書き換えて使う -->
+# nagiyu-eslint-config-next
 
-# リポジトリ名
+nagiyu の Next.js の Web サービス向けの ESLint 設定を、`@nagiyu/eslint-config-next` として配る。
 
-<!-- このパッケージが何かを書く。npmjs.com のパッケージのページにもこの README が出る -->
+持つのは Next.js 向けの差分だけで、base は含めない。React・jsx-a11y・import などの plugin を連れてくるので、base だけを使う側 (libs・core・batch・infra) へ持ち込まないよう、base (`@nagiyu/eslint-config`) とは別のパッケージにしている。
+
+中身は次のとおり。
+
+- `eslint-config-next/core-web-vitals`。`next/typescript` は除く (typescript-eslint のルールは base が持つ)
+- parser を typescript-eslint に戻す設定。`eslint-config-next` が babel 系の parser に差し替えるため
+- `react-hooks/set-state-in-effect` と `react-hooks/immutability` の off
+
+## 使い方
+
+```sh
+npm install --save-dev @nagiyu/eslint-config @nagiyu/eslint-config-next eslint typescript
+```
+
+`next` も要る (`eslint-config-next` が `next` の中の parser を読み込むため)。Next.js のアプリなら入っている。
+
+```js
+// eslint.config.mjs
+import { defineConfig } from 'eslint/config';
+import base from '@nagiyu/eslint-config';
+import next from '@nagiyu/eslint-config-next';
+
+export default defineConfig([
+  ...base,
+  ...next,
+  // UI の制限など、使う側に固有の設定をここに足す
+]);
+```
+
+- base の後ろに並べる。parser を typescript-eslint に戻す設定は、`eslint-config-next` の後ろにあれば効く
+- MUI の直接 import の制限は持たない (`@nagiyu/ui` が持つ)
 
 運用ルール・skill・agent・docs の正本は [nagiyu-platform](https://github.com/nagiyu/nagiyu-platform) にある。
 
@@ -21,19 +51,6 @@
   - Default branch を `develop` にする
   - Pull Requests → Automatically delete head branches を ON にする
 - Settings → Rules → Rulesets で、ブランチの保護を設定する
-
-### ファイル
-
-- `package.json` を書き換える
-  - `name` を `@nagiyu/<パッケージ名>` にする
-  - `description` を書く
-  - `repository.url` を、このリポジトリの URL と完全に一致させる。Trusted Publisher と provenance の照合に使われるので、食い違うと publish が失敗する
-  - `files` に、配るファイルを足す
-  - 書き換えたら `npm install` を実行して、`package-lock.json` を合わせる
-- `README.md` の、リポジトリ名と説明を書き換える
-- `CLAUDE.md` の「このリポジトリ固有のこと」を埋める
-- `CODEOWNERS` を見直す
-- 必要に応じて、`.github/pull_request_template.md` にそのリポジトリ向けの項目を足す
 
 ### npmjs.com の設定
 

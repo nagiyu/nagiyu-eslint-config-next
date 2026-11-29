@@ -1,16 +1,41 @@
 {
-  "name": "@nagiyu/package-name",
+  "name": "@nagiyu/eslint-config-next",
   "version": "0.0.0",
-  "description": "",
+  "description": "nagiyu の Next.js の Web サービス向けの ESLint 設定 (base を除いた Next.js 向けの差分)",
   "license": "MIT OR Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nagiyu/repository-name.git"
+    "url": "git+https://github.com/nagiyu/nagiyu-eslint-config-next.git"
   },
+  "type": "module",
   "files": [
+    "index.mjs",
     "MIT_LICENSE",
     "Apache_LICENSE"
   ],
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "scripts": {
+    "check:package": "bash scripts/check-package.sh"
+  },
+  "dependencies": {
+    "@eslint/compat": "^2.0.4",
+    "eslint-config-next": "^16.2.3",
+    "typescript-eslint": "^8.60.1"
+  },
+  "peerDependencies": {
+    "eslint": ">=10",
+    "next": ">=16",
+    "typescript": ">=6"
+  },
+  "devDependencies": {
+    "eslint": "^10.4.1",
+    "next": "^16.4.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "typescript": "^6"
+  },
   "engines": {
     "node": ">=26"
   }

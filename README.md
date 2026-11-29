@@ -21,7 +21,7 @@ npm install --save-dev @nagiyu/eslint-config @nagiyu/eslint-config-next eslint t
 ```js
 // eslint.config.mjs
 import { defineConfig } from 'eslint/config';
-import base from '@nagiyu/eslint-config';
+import base from '@nagiyu/eslint-config/base';
 import next from '@nagiyu/eslint-config-next';
 
 export default defineConfig([

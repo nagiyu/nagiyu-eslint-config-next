@@ -8,5 +8,5 @@
 ## このリポジトリ固有のこと
 
 - 配る設定の中身 (`index.mjs`) を変えると、使う側すべての lint が変わる。変えるときは、何が変わるかを PR に書く
-- base (`@nagiyu/eslint-config`) を取り込まない。Next.js 向けの plugin を base だけを使う側へ持ち込まないためで、このパッケージは `@nagiyu/eslint-config` に依存しない
-- `files`・`exports`・依存を変えたら `npm run check:package` で確かめる。pack した tarball から読み込んで lint できるか、TSX の parser が typescript-eslint になっているかを見ている
+- base (`@nagiyu/eslint-config`) を取り込まない。Next.js 向けの plugin を base だけを使う側へ持ち込まないためで、このパッケージは `@nagiyu/eslint-config` に依存しない。devDependencies にあるのは、`check:package` で README の使い方と同じ並びで確かめるためだけで、配るパッケージには入らない
+- `files`・`exports`・依存を変えたら `npm run check:package` で確かめる。pack した tarball を `@nagiyu/eslint-config/base` の後ろに並べて lint できるか、TSX の parser が typescript-eslint になっているかを見ている

@@ -4,11 +4,7 @@ nagiyu の Next.js の Web サービス向けの ESLint 設定を、`@nagiyu/esl
 
 持つのは Next.js 向けの差分だけで、base は含めない。React・jsx-a11y・import などの plugin を連れてくるので、base だけを使う側 (libs・core・batch・infra) へ持ち込まないよう、base (`@nagiyu/eslint-config`) とは別のパッケージにしている。
 
-中身は次のとおり。
-
-- `eslint-config-next/core-web-vitals`。`next/typescript` は除く (typescript-eslint のルールは base が持つ)
-- parser を typescript-eslint に戻す設定。`eslint-config-next` が babel 系の parser に差し替えるため
-- `react-hooks/set-state-in-effect` と `react-hooks/immutability` の off
+配るものの中身と、使う側が当てにしてよいこと、その理由は [docs/package.md](./docs/package.md) にある。
 
 ## 使い方
 

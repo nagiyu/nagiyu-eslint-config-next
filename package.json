@@ -1,6 +1,6 @@
 {
   "name": "@nagiyu/eslint-config-next",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "nagiyu の Next.js の Web サービス向けの ESLint 設定 (base を除いた Next.js 向けの差分)",
   "license": "MIT OR Apache-2.0",
   "repository": {

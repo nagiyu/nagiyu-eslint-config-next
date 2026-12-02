@@ -1,6 +1,6 @@
 {
   "name": "@nagiyu/eslint-config-next",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "nagiyu の Next.js の Web サービス向けの ESLint 設定 (base を除いた Next.js 向けの差分)",
   "license": "MIT OR Apache-2.0",
   "repository": {
@@ -30,6 +30,7 @@
     "typescript": ">=6"
   },
   "devDependencies": {
+    "@nagiyu/eslint-config": "^0.1.1",
     "eslint": "^10.4.1",
     "next": "^16.4.1",
     "react": "^19.2.4",

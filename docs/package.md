@@ -2,7 +2,7 @@
 sources:
   - package.json
   - index.mjs
-sources_hash: a4740f912699d9b1cd8d7937c87ce96ad5a91d6dd9adeacd07301aefed0c00bf
+sources_hash: 2062f59f57e0df6440223ca3d64b25f082c6ac4db84712c6705719fdbf45ff24
 ---
 
 # 配るものと、その約束
@@ -20,7 +20,7 @@ flat config の配列を default export する (`exports` は `"."` だけ)。�
 依存は次のとおり。
 
 - `dependencies`: `eslint-config-next` (^16.2.3)、`@eslint/compat` (^2)、`typescript-eslint` (^8)。設定の中で import しているもの
-- `peerDependencies`: `eslint` (>=10)、`next` (>=16)、`typescript` (>=6)。使う側が入れて、版を決めるもの
+- `peerDependencies`: `eslint` (>=10)、`next` (>=16)、`typescript` (^6)。使う側が入れて、版を決めるもの
 
 ## 使う側が当てにしてよいこと
 
@@ -28,6 +28,7 @@ flat config の配列を default export する (`exports` は `"."` だけ)。�
 - base を含まない。typescript-eslint のルールと、`node_modules/**`・`dist/**`・`coverage/**` などを外す ignores は持たないので、`@nagiyu/eslint-config/base` の後ろに並べて使う
 - base の後ろに並べれば、TypeScript のファイルも typescript-eslint の parser で読まれる。このパッケージより後ろに parser を差し替える設定を置かない限り、変わらない
 - `next` が入っていないと読み込めない (`eslint-config-next` が `next` の中の parser を読み込むため)
+- `peerDependencies` の範囲の下限と、範囲内の最新の両方で、base の後ろに並べて lint できる
 - ルールの大半は `eslint-config-next` が決め、`dependencies` の範囲 (^16.2.3) で更新される。そのため、このパッケージの版を上げなくても、使う側の依存の更新で lint の結果が変わることがある
 
 版の上げ方は次のとおり。0.x の間も、壊れる変更はマイナーを上げる。
@@ -45,5 +46,6 @@ flat config の配列を default export する (`exports` は `"."` だけ)。�
 - **parser を typescript-eslint に戻した**: `eslint-config-next` は、対象のすべてのファイルの parser を `eslint-config-next/parser` (babel を使うもの) に差し替える。この parser でも TSX は読めるが、base の typescript-eslint のルールは typescript-eslint の parser の出力を前提にしている。戻さずに base と並べると、アクセス修飾子の無いメソッドを持つクラスで `@typescript-eslint/explicit-member-accessibility` が `TypeError` を投げ、lint そのものが止まる (eslint 10.16.0、eslint-config-next 16.4.6、typescript-eslint 8.74.0 で確かめた)
 - **`fixupConfigRules` で包む**: `eslint-config-next` が連れてくる plugin には、ESLint 10 で無くなった API をそのまま呼ぶルールがある (eslint-plugin-react 7.37.5 の `jsx-filename-extension` は `context.getFilename()` を呼ぶ)。`eslint-config-next` は 16.4.0 から自分でもその API を補うが、`dependencies` の範囲 (^16.2.3) には補わない 16.2.x と 16.3.x も入る。どの版に解決されても lint が止まらないよう、包んでおく
 - **`eslint-config-next` を dependencies に、`next` を peerDependencies にした**: このパッケージの版を上げれば、Next.js 向けの plugin も一緒に上がるようにするため。`next` は、`eslint-config-next` が中の parser を読み込むので、使う側のアプリが入れているものを使う
+- **`typescript` を 6 系に絞った**: 設定の中で使う typescript-eslint (8.74.0) が TypeScript 7 に対応しておらず、7 で lint すると `typescript-eslint does not support TS 7.0.` で止まる。範囲に 7 を含めると、使えない版を使えると約束することになる
 - **React Hooks の 2 つのルールを止めた**: nagiyu の Web のサービスの今のコードに当てると直す箇所が多く、別に対応するまで止めている
 - **MUI の制限は入れない**: MUI の部品を持つ `@nagiyu/ui` が、その制限も持つ

@@ -27,7 +27,7 @@
   "peerDependencies": {
     "eslint": ">=10",
     "next": ">=16",
-    "typescript": ">=6"
+    "typescript": "^6"
   },
   "devDependencies": {
     "@nagiyu/eslint-config": "^0.1.1",

@@ -45,6 +45,6 @@ flat config の配列を default export する (`exports` は `"."` だけ)。�
 - **parser を typescript-eslint に戻した**: `eslint-config-next` は、対象のすべてのファイルの parser を `eslint-config-next/parser` (babel を使うもの) に差し替える。この parser でも TSX は読めるが、base の typescript-eslint のルールは typescript-eslint の parser の出力を前提にしている。戻さずに base と並べると、アクセス修飾子の無いメソッドを持つクラスで `@typescript-eslint/explicit-member-accessibility` が `TypeError` を投げ、lint そのものが止まる (eslint 10.16.0、eslint-config-next 16.4.6、typescript-eslint 8.74.0 で確かめた)
 - **`fixupConfigRules` で包む**: `eslint-config-next` が連れてくる plugin には、ESLint 10 で無くなった API をそのまま呼ぶルールがある (eslint-plugin-react 7.37.5 の `jsx-filename-extension` は `context.getFilename()` を呼ぶ)。`eslint-config-next` は 16.4.0 から自分でもその API を補うが、`dependencies` の範囲 (^16.2.3) には補わない 16.2.x と 16.3.x も入る。どの版に解決されても lint が止まらないよう、包んでおく
 - **`eslint-config-next` を dependencies に、`next` を peerDependencies にした**: このパッケージの版を上げれば、Next.js 向けの plugin も一緒に上がるようにするため。`next` は、`eslint-config-next` が中の parser を読み込むので、使う側のアプリが入れているものを使う
-- **`eslint` と `typescript` の peer の範囲を `@nagiyu/toolchain` の中に収めた**: 使う側は、道具の版を `@nagiyu/toolchain` で決める。その外の版を許しても、使う側がその版に立つことは無い
+- **`eslint` と `typescript` の peer の範囲を `@nagiyu/toolchain` の中に収めた**: 使う側は、道具の版を `@nagiyu/toolchain` で決める。その外の版を許しても、使う側がその版に立つことは無い。`engines.node` も、同じ理由で `@nagiyu/toolchain` の範囲にそろえている
 - **React Hooks の 2 つのルールを止めた**: nagiyu の Web のサービスの今のコードに当てると直す箇所が多く、別に対応するまで止めている
 - **MUI の制限は入れない**: MUI の部品を持つ `@nagiyu/ui` が、その制限も持つ

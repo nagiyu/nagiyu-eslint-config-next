@@ -25,17 +25,16 @@
     "typescript-eslint": "^8.60.1"
   },
   "peerDependencies": {
-    "eslint": ">=10",
+    "eslint": "^10.15.0",
     "next": ">=16",
-    "typescript": ">=6"
+    "typescript": "~6.0.3"
   },
   "devDependencies": {
     "@nagiyu/eslint-config": "^0.1.1",
-    "eslint": "^10.4.1",
+    "@nagiyu/toolchain": "^0.1.0",
     "next": "^16.4.1",
     "react": "^19.2.4",
-    "react-dom": "^19.2.4",
-    "typescript": "^6"
+    "react-dom": "^19.2.4"
   },
   "engines": {
     "node": ">=26"

@@ -13,12 +13,16 @@ consumer="$work_dir/consumer"
 mkdir -p "$consumer/app"
 cd "$consumer"
 npm init -y >/dev/null
-# peerDependencies と base (@nagiyu/eslint-config) は使う側が入れるものなので、ここで入れる。版はこのリポジトリの devDependencies にそろえる
+# peerDependencies と base (@nagiyu/eslint-config) は使う側が入れるものなので、ここで入れる。
+# 版はこのリポジトリの devDependencies にそろえる。eslint と typescript は @nagiyu/toolchain が範囲を決めて入れるので、このリポジトリに入った版にそろえる
 peers=$(node -e '
-  const p = require(process.argv[1]);
+  const path = require("path");
+  const repo = process.argv[1];
+  const p = require(path.join(repo, "package.json"));
   const names = [...Object.keys(p.peerDependencies), "@nagiyu/eslint-config"];
-  console.log(names.map((n) => `${n}@${p.devDependencies[n]}`).join(" "));
-' "$repo_dir/package.json")
+  const version = (n) => p.devDependencies[n] ?? require(path.join(repo, "node_modules", n, "package.json")).version;
+  console.log(names.map((n) => `${n}@${version(n)}`).join(" "));
+' "$repo_dir")
 # shellcheck disable=SC2086
 npm install --silent --no-save --no-package-lock --ignore-scripts "$work_dir/$tarball" $peers react@^19 react-dom@^19
 

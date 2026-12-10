@@ -5,7 +5,7 @@ name: check
 # files や exports、依存を書き損じたまま publish すると、版を 1 つ無駄にするため
 on:
   pull_request:
-    branches: [develop, master]
+    branches: [develop, 'integration/**', master]
 
 permissions:
   contents: read

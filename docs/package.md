@@ -2,7 +2,7 @@
 sources:
   - package.json
   - index.mjs
-sources_hash: e6eb661d6cb094f97436b96d715c08787d7f90087026c2f895788f3c728c22a4
+sources_hash: 5513542eb0e4eb6bc09c415b4aeb9c2f736c5251508be1380bc16e7c0dccdd55
 ---
 
 # 配るものと、その約束
